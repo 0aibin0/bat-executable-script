@@ -229,10 +229,10 @@ subprocess.run(['cmd','/c','git push origin main'], cwd=r'D:\Desktop\debug_temp\
 
 ---
 
-## 9.5 工作区里有一个无关文件
+## 9.5 工作区是干净的
 
-`repair_unitrans.exe`（33MB，2026-11-13 放入）与本项目无关，已在 `.gitignore` 里排除，不会被提交。
-接手后可以直接删掉，或移到别处。
+根目录只保留项目文件（8 个脚本 + 文档 + `.gitignore`）。
+之前误放在这里的 `repair_unitrans.exe`（33MB，与本项目无关）已移到上级目录。
 
 ---
 
