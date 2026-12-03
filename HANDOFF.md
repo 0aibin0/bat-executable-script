@@ -209,14 +209,21 @@ Host github.com
     ProxyCommand "D:/00_project/99_AIBIN/python/bsp_tools/bsp_tools/.venv/Scripts/python.exe" ".../ssh_proxy.py" %h %p
 ```
 
-**推送必须在 cmd 环境执行**。在 bash（niubash）环境下 `ssh.exe` 会崩溃（退出码 `0xC0000409`）：
+**推送必须在 cmd / PowerShell 环境执行**。在 bash（niubash）环境下 `ssh.exe` 会崩溃（退出码 `0xC0000409`，还会在项目目录里留下 `sh.exe.stackdump`）。
 
-```python
-# 用 python 调 cmd 执行 git
-subprocess.run(['cmd','/c','git push origin main'], cwd=r'D:\Desktop\debug_temp\bat_scripts')
+**可靠的做法**：用 DSH 的 `terminal_open` 开一个 shell 终端，在里面执行 git：
+
+```powershell
+git add -A
+git commit -m "..."
+git push origin main
 ```
 
-**`.gitignore` 已排除**：`LOGS_*/`、`*.bak_*`、`*.exe`、`*.dll`、脚本运行时产物（`id.txt` / `devices.txt` / `root.txt` / `pull.txt` 等）。
+`ops_bash` 工具走的是 niubash，遇到 `EXECUTOR_UNAVAILABLE: Niubash prepared runtime repair failed` 就没法用，改用终端即可。
+
+**代理偶尔抽风**：`kex_exchange_identification: Connection closed by remote host` 是代理瞬断，直接重试一次通常就成功。
+
+**`.gitignore` 已排除**：`LOGS_*/`、`*.bak_*`、`*.exe`、`*.dll`、`*.stackdump`、脚本运行时产物（`id.txt` / `devices.txt` / `root.txt` / `pull.txt` 等）。
 
 ---
 
