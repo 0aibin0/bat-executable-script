@@ -2,7 +2,10 @@
 
 Windows 批处理脚本，用于 Android 显示问题的日志采集与排查。
 
-> 最后更新：2026-11-05
+> 最后更新：2026-12-03
+>
+> **接手开发请先读 [`HANDOFF.md`](HANDOFF.md)** —— 那份文档包含完整背景、
+> 编码约定、批处理语法坑、未解决问题和下一步建议。
 
 ---
 
@@ -10,8 +13,11 @@ Windows 批处理脚本，用于 Android 显示问题的日志采集与排查。
 
 ```
 bat_scripts/
+├── HANDOFF.md                       项目交接说明（新 agent 必读）
+├── README.md                        本文件
+│
 ├── disp_continuous_monitor.bat      显示问题复现采集（主力脚本，单文件无依赖）
-├── current_display.bat              当前显示栈单次快照
+├── current_display.bat              当前显示栈单次快照（含截图）
 ├── qcom_collect_logs.bat            高通平台多路并行采集
 ├── PM_GPIO_CTRL-mimo.bat            PMIC GPIO 电平/方向/驱动强度调试
 ├── push_apk.bat                     推送 APK 到 /vendor/overlay
@@ -30,7 +36,7 @@ bat_scripts/
 | 脚本 | 用途 | 编码 | 双击运行 |
 |---|---|---|---|
 | `disp_continuous_monitor.bat` | 复现前基线 → 并行实时抓取 → 复现后快照 → 截图 → bugreport | GBK + 中文 | 可能弹签名确认框，点「執行」即可 |
-| `current_display.bat` | 当前显示栈一次快照（点查） | 纯 ASCII | 正常 |
+| `current_display.bat` | 当前显示栈一次快照（点查）+ 截图，双击会问是否抓 bugreport | 纯 ASCII | 正常 |
 | `qcom_collect_logs.bat` | logcat/dmesg/DRI dump/DCP 事件/SF 多路并行 | 纯 ASCII | 可能弹签名确认框 |
 | `PM_GPIO_CTRL-mimo.bat` | PMIC GPIO1–18 调试（交互菜单 + 命令行） | GBK + 中文 | 正常 |
 | `push_apk.bat` / `push_msm_drm_ko.bat` | 推送文件 + reboot | 纯 ASCII | 正常 |
@@ -126,11 +132,14 @@ session_summary.txt                 会话汇总（参数、时长、失败项�
 
 ## 文档
 
-- `docs/BAT_SCRIPTS_ANALYSIS.md` — 全仓脚本静态审计报告（9 个脚本、70+ 问题条目）
-- `docs/disp_continuous_monitor_OPTIMIZATION.md` — 主脚本优化与排查全过程
-- `docs/current_display_OPTIMIZATION.md` — 快照脚本优化说明
-- `docs/qcom_collect_logs_ANALYSIS.md` — 高通采集脚本功能分析
-- `docs/audit/` — 审计原始素材（探针结论、复核记录）
+| 文件 | 内容 |
+|---|---|
+| **`HANDOFF.md`** | **项目交接说明 —— 新 agent 从这里开始** |
+| `docs/BAT_SCRIPTS_ANALYSIS.md` | 全仓脚本静态审计报告（9 个脚本、70+ 问题条目） |
+| `docs/disp_continuous_monitor_OPTIMIZATION.md` | 主脚本优化与排查全过程 |
+| `docs/current_display_OPTIMIZATION.md` | 快照脚本优化说明（含截图实现） |
+| `docs/qcom_collect_logs_ANALYSIS.md` | 高通采集脚本功能分析 |
+| `docs/audit/` | 审计原始素材（探针结论、复核记录） |
 
 ---
 
@@ -145,4 +154,17 @@ session_summary.txt                 会话汇总（参数、时长、失败项�
 **改 `.bat` 时的硬性要求**：必须 CRLF。写成 LF 会导致 cmd 整段解析错乱
 （表现为 `mmss"') do set "STAMP'` 这类半截命令）。
 
-常见语法坑见 `docs/disp_continuous_monitor_OPTIMIZATION.md` 第六节。
+常见语法坑见 [`HANDOFF.md`](HANDOFF.md) 第 5.2 节。
+
+---
+
+## tools/ 目录
+
+排查「双击弹安全警告」问题时用的探针，平时用不到：
+
+| 文件 | 用途 |
+|---|---|
+| `WinEnum.cs` | Win32 `EnumWindows` 封装，列出所有可见窗口及其归属进程 |
+| `catch_dialog.ps1` | 启动目标程序并抓取弹出对话框的归属（进程名、窗口类、子控件文字） |
+
+用法见 `HANDOFF.md` 第 6.1 节。

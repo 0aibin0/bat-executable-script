@@ -1,6 +1,6 @@
 # current_display.bat 优化说明
 
-> 对象：`current_display.bat`（原版 40 行 → 优化版 192 行）
+> 对象：`current_display.bat`（原版 40 行 → 当前 264 行）
 > 更新：2026-11-19 新增可选 bugreport（`ENABLE_BUGREPORT=1`）
 > 更新：2026-11-23 新增截图步骤（`screenshot.png`）
 > 备份：`current_display.bat.bak_20261105`（原版原样保留）
