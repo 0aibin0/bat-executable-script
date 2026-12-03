@@ -43,3 +43,6 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# bash/ssh 崩溃产生的转储
+*.stackdump
